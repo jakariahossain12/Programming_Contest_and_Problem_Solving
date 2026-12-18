@@ -3,70 +3,93 @@ using namespace std;
 #define ll long long
 
 int main(){
-ios::sync_with_stdio(false);
-cin.tie(nullptr);
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
 
-int t;
-cin>> t ;
+    int t;
+    cin >> t;
 
-while (t--)
-{
-    int n;
-    cin>> n ;
+    while(t--){
+        int n;
+        cin >> n;
 
-    vector<int> a(n);
-    for(auto &i:a)cin>> i ;
+        vector<ll> a(n);
 
-    string s;
-    cin>> s ;
+        for(auto &i:a) cin >> i;
 
-  
-    ll R = 0;
-    ll B = 0;
+        string s;
+        cin >> s;
 
-    for (int i = 0; i < n; i++)
-    {
-        if(s[i] == 'R')R++;
-        else B++;
-    }
+        int cntR = 0, cntB = 0;
 
-    if(R - B == 0){
-        cout<< 0<<endl ;
-        continue;
-    }
-
-    ll d = abs(R-B);
-
-    vector<int> ans;
-
-    for (int i = 0; i < n; i++)
-    {
-        if(R>B){
-            ans.push_back(a[i]);
-        }else{
-            ans.push_back(a[i]);
+        for(int i=0; i<n; i++){
+            if(s[i]=='R') cntR++;
+            else cntB++;
         }
 
-        if(s[i] == 'R')R--;
-        else B--;
+        int d = abs(cntR-cntB);
+
+        if(d==0){
+            cout << 0 << endl;
+            continue;
+        }
+
+
+        ll ans = 0;
+
+        if(cntB > cntR){
+            for (int i = 0; i < n; i++)
+            {
+                if(s[i] == 'B')ans+=a[i];
+            }
+
+            for (int i = 0; i < n; i++)
+            {
+                if(s[i] == 'R'){
+                    if(i-1 >= 0 && s[i-1] == 'B' && i+1 < n && s[i+1] == 'B'){
+                        ans-=min(a[i-1],a[i+1]);
+                    }else if (i-1 < 0 && s[i+1] == 'B')
+                    {
+                        ans-=a[i+1];
+                    }else if (i+1>=n && s[i-1] == 'B')
+                    {
+                        ans-=a[i-1];
+                    }
+                    
+                    
+                    
+                }
+            }
+            
+            
+        }else{
+            for (int i = 0; i < n; i++)
+            {
+                if(s[i] == 'R')ans+=a[i];
+            }
+
+            for (int i = 0; i < n; i++)
+            {
+                if(s[i] == 'B'){
+                    if(i-1 >= 0 && s[i-1] == 'R' && i+1 < n && s[i+1] == 'R'){
+                        ans-=min(a[i-1],a[i+1]);
+                    }else if (i-1 < 0 && s[i+1] == 'R')
+                    {
+                        ans-=a[i+1];
+                    }else if (i+1>=n && s[i-1] == 'R')
+                    {
+                        ans-=a[i-1];
+                    }
+                    
+                    
+                    
+                }
+            }
+        }
+
+
+        cout << ans << endl;
     }
 
-    ll cnt =0;
-
-    for (int i = 0; i <d ; i++)
-    {
-        cnt+=ans[i];
-    }
-    
-    
-
-    
-    
-    
-    
-}
-
-
-
-return 0;
+    return 0;
 }
